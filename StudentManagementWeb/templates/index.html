@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Student Management System</h1>
+
+<form action="/add" method="POST">
+    <input type="text" name="name" placeholder="Student Name" required>
+    <input type="number" name="age" placeholder="Age" required>
+    <input type="text" name="department" placeholder="Department" required>
+    <input type="number" name="marks" placeholder="Marks" required>
+    <button type="submit">Add Student</button>
+</form>
+
+<h2>Student List</h2>
+
+<table>
+<tr>
+    <th>Name</th>
+    <th>Age</th>
+    <th>Department</th>
+    <th>Marks</th>
+    <th>Action</th>
+</tr>
+
+{% for s in students %}
+<tr>
+    <td>{{ s.name }}</td>
+    <td>{{ s.age }}</td>
+    <td>{{ s.department }}</td>
+    <td>{{ s.marks }}</td>
+    <td>
+        <a href="/edit/{{ loop.index0 }}">Edit</a> |
+        <a href="/delete/{{ loop.index0 }}">Delete</a>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>
